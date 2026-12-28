@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>3000 del dia: endevina el cim del Pirineu</title>
+<meta name="description" content="Joc diari en català sobre els tresmils del Pirineu. Endevina el cim pel dibuix, quants metres fa i a quin massís es troba. Un de diferent cada dia!">
+<meta property="og:title" content="3000 del dia">
+<meta property="og:description" content="Joc diari en català sobre els tresmils del Pirineu. Endevina el cim pel dibuix, quants metres fa i a quin massís es troba. Un de diferent cada dia!">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ca_ES">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23ff8a5c'/%3E%3Cpath d='M6 76L45 14 61 41 68 37 94 76Q50 118 6 76Z' fill='%23274a68'/%3E%3Cpath d='M45 14L25 49 34 45 40 56 47 46 56 53 60 39Z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Karla:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a24);--ink:light-dark(#12303f,#eaf3f5);--soft:light-dark(#526b77,#a3bac4);--band:light-dark(#17506b,#12384c);--box:light-dark(#eef3f1,#162b38);--line:light-dark(#9fb3b6,#486472);--sun:#ffc23d;--no:light-dark(#c4302b,#ff7d70);--ok:light-dark(#1f7a4a,#62cf94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Karla,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+.w{max-width:760px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+header{background:var(--band);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 0 150px}
+.brand{display:flex;gap:14px;align-items:center}
+.brand svg{width:84px;flex:none}
+h1{margin:0;font:400 clamp(30px,8.4vw,48px)/1.05 'Alfa Slab One',Georgia,serif}
+.brand p{margin:4px 0 0;font-size:17px}
+h2{font:400 27px/1.15 'Alfa Slab One',Georgia,serif;margin:0}
+h3{font-size:18px;font-weight:800;margin:30px 0 8px}
+p{margin:8px 0}
+main.w{margin-top:-134px}
+button,input{font:inherit;color:inherit;min-height:48px;border-radius:8px;border:2px solid var(--line);background:var(--bg);padding:8px 14px}
+button{cursor:pointer;font-weight:800}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.go{background:var(--sun);border-color:var(--sun);color:#12303f}
+#modes{display:flex;gap:18px;margin-bottom:10px}
+#modes button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:#fff;padding:4px 0;min-height:44px;font-weight:600}
+#modes [aria-pressed=true]{border-color:var(--sun);font-weight:800}
+#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--box);border-radius:12px 12px 0 0;overflow:hidden}
+#tabs button{border:0;border-radius:0;background:none;padding:8px 2px;line-height:1.15;color:var(--ink)}
+#tabs button:disabled{color:var(--soft);font-weight:400}
+#tabs [aria-selected=true]{background:var(--sun);color:#12303f}
+#tabs small{display:block;font-weight:600;font-size:14px}
+.pic{position:relative;overflow:hidden;border-radius:0 0 12px 12px;background:#a9cddd}
+.pic img{display:block;width:100%;aspect-ratio:1200/760}
+.pic i{position:absolute;left:50%;translate:-50% -100%;margin-top:-7px;border:9px solid transparent;border-top:13px solid #c4302b;border-bottom:0;filter:drop-shadow(0 0 1px #fff)}
+.pic b{position:absolute;left:0;bottom:0;background:var(--bg);padding:6px 14px 4px;border-radius:0 10px 0 0}
+#cara{left:auto;right:0;bottom:auto;top:0;border-radius:0 0 0 10px;font-size:15px;padding:5px 12px}
+.q{display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between;align-items:baseline;margin:18px 0 10px}
+.pips{display:flex;gap:6px;align-items:center;color:var(--soft)}
+.pips i{width:13px;height:13px;border-radius:50%;border:2px solid var(--line)}
+.pips .x{background:var(--no);border-color:var(--no)}.pips .v{background:var(--ok);border-color:var(--ok)}
+form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.cb{position:relative}
+.cb input{width:100%;padding-right:52px}
+#tog{position:absolute;right:2px;top:2px;min-height:44px;width:46px;border:0;background:none;padding:0}
+#tog svg{width:18px;display:block;margin:auto}
+#list{position:absolute;z-index:4;left:0;right:0;top:calc(100% + 4px);max-height:264px;overflow:auto;margin:0;padding:4px;list-style:none;background:var(--bg);border:2px solid var(--line);border-radius:8px;box-shadow:0 10px 24px #0004}
+#list li{padding:10px;border-radius:5px;cursor:pointer}
+#list li[aria-selected=true],#list li:hover{background:var(--box)}
+#list small{color:var(--soft)}
+#msg{min-height:26px;font-weight:800;margin:10px 0}
+#hint{border-style:dashed;font-weight:600}
+#htext{background:var(--box);border-radius:8px;padding:10px 14px}
+#log{list-style:none;padding:0;margin:14px 0}
+#log li{display:flex;flex-wrap:wrap;gap:0 10px;align-items:center;justify-content:space-between;padding:9px 2px;border-bottom:1px solid var(--line)}
+#log span{display:flex;gap:10px;align-items:center;font-weight:800}
+#log svg,.sq svg{width:22px;flex:none}
+#log em{font-style:normal;color:var(--soft);display:flex;gap:7px;align-items:center}
+#log em svg{width:19px;color:var(--ink)}
+.no svg{color:var(--no)}.ok svg{color:var(--ok)}
+#map{display:block;width:100%;border-radius:0 0 12px 12px}
+#map .r{fill:#fff;fill-opacity:.35;stroke:#12303f;stroke-width:4;cursor:pointer}
+#map .r:hover{fill-opacity:.65}
+#map .sel{fill:var(--sun);fill-opacity:.85}
+#map .rn{fill:#d2322c;fill-opacity:.8}#map .ro{fill:#1f8a50;fill-opacity:.85}
+#map .off{fill:#12303f;fill-opacity:.55;stroke-opacity:.4;cursor:default}
+#map .f{fill:none;stroke:#12303f;stroke-width:3;stroke-dasharray:12 7}
+#map text{font:600 25px Karla,sans-serif;fill:#12303f;paint-order:stroke;stroke:#fffc;stroke-width:6px;pointer-events:none}
+#map .big{font-size:34px;font-weight:800}
+.total{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin:22px 0 6px}
+.total strong{font:400 clamp(58px,17vw,92px)/1 'Alfa Slab One',Georgia,serif}
+.total p{flex:1 1 220px;font-size:19px;margin:0}
+.bars{display:grid;gap:10px;margin:14px 0}
+.bars div{display:grid;grid-template-columns:86px minmax(0,1fr) 66px;gap:10px;align-items:center}
+.bars u{height:20px;border-radius:5px;background:var(--box);overflow:hidden;display:block}
+.bars u i{display:block;height:100%;background:var(--ok)}
+.bars b{text-align:right}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:16px 14px}
+.st b{display:block;font:400 30px/1.1 'Alfa Slab One',Georgia,serif}
+.st span{color:var(--soft)}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.next{background:var(--band);color:#fff;border-radius:12px;padding:18px 20px;margin-top:26px}
+.next b{font:400 32px/1.1 'Alfa Slab One',Georgia,serif;font-variant-numeric:tabular-nums}
+.his{list-style:none;padding:0;margin:0}
+.his li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+details{margin:32px 0 0}summary{cursor:pointer;font-weight:800;padding:10px 0}
+footer{color:var(--soft);font-size:14px;padding:18px 0 30px}
+.c{position:fixed;z-index:9;top:-16px;width:9px;height:15px;pointer-events:none;animation:f 2.5s ease-in forwards}
+@keyframes f{to{transform:translate(var(--x),108vh) rotate(var(--r))}}
+@media(max-width:600px){#map text{font-size:42px;stroke-width:9px}#map .big{font-size:52px}#map .m0{display:none}#map .r{stroke-width:6}header{padding-bottom:140px}#tabs button{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.c{display:none}}
+</style>
+</head>
+<body>
+<header><div class="w brand">
+<svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="k"><circle cx="50" cy="50" r="46"/></clipPath></defs><g clip-path="url(#k)"><path d="M0 0H100V100H0Z" fill="#ff8a5c"/><circle cx="73" cy="31" r="12" fill="#ffd873"/><path d="M-6 82L18 50 30 62 72 48 108 84V104H-6Z" fill="#7fa9c4"/><path d="M0 92L45 14 61 41 68 37 104 92Z" fill="#274a68"/><path d="M45 14L61 41 68 37 104 92H60L51 66 56 48Z" fill="#16324a"/><path d="M45 14L25 49 34 45 40 56 47 46 56 53 60 39Z" fill="#fff"/><path d="M45 14L60 39 56 53 48 45Z" fill="#c5d9ea"/><path d="M0 82Q28 74 52 83T100 80V100H0Z" fill="#2f8a63"/></g><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="5"/></svg>
+<div><h1>3000 del dia</h1><p>Coneixes els 3000 del Pirineu?</p></div>
+</div></header>
+<main class="w">
+<div id="modes"><button id="m-dia">Repte d’avui</button><button id="m-pra">Pràctica</button></div>
+<div id="tabs" role="tablist" aria-label="Preguntes"></div>
+<div class="pic" id="pic"><img id="img" alt="Dibuix del cim d’avui"><i id="mark"></i><b id="cap"></b><b id="cara"></b></div>
+<svg id="map" role="img" aria-label="Mapa dels massissos del Pirineu amb tresmils" hidden></svg>
+<section id="play">
+<div class="q"><h2 id="qt"></h2><div class="pips" id="pips"></div></div>
+<p id="msg" role="status"></p>
+<form id="form" autocomplete="off">
+<div class="cb"><input id="in" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" enterkeyhint="go" spellcheck="false"><button type="button" id="tog" aria-label="Mostra tota la llista"><svg viewBox="0 0 18 18"><path d="M3 6l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="list" role="listbox" hidden></ul></div>
+<button class="go" id="go">Prova</button></form>
+<button class="go" id="cont" hidden></button>
+<ul id="log" aria-live="polite"></ul>
+<button id="hint">Vull una pista (−10 punts)</button><p id="htext" role="status" hidden></p>
+</section>
+<section id="res" hidden></section>
+<details><summary>Com es juga</summary><p>Hi ha els 217 tresmils del Pirineu, un de diferent cada dia, i tres preguntes: quin cim és, quants metres fa i a quin massís es troba. Tens 5 intents per pregunta.</p><p>A la primera són 50 punts, a la segona 40, després 30, 20 i 10. Cada pista en resta 10. El màxim del dia són 150 punts.</p><p>Quan falles el cim, et diem a quants quilòmetres i en quina direcció queda el bo. Amb els metres hi ha un marge de 20 m.</p></details>
+<footer>Dibuixos fets a partir del relleu real; el triangle vermell marca el cim i a dalt hi diu quina cara es veu. Llista de 217 cims: Els Caçafantasmes. Alçades de la UIAA, d’aquesta llista i d’OpenStreetMap. Relleu: Terrain Tiles (Mapzen, AWS). Posicions i frontera: © col·laboradors d’OpenStreetMap, Overture Maps.</footer>
+</main>
+<script src="dades.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),N=CIMS.length;
+const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').replace(/[’'´`.\-–]/g,' ').replace(/\s+/g,' ').toLowerCase().trim();
+const mil=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.');
+const avui=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const INICI=Date.UTC(2026,11,28)/864e5;
+const CARES=['nord','nord-est','est','sud-est','sud','sud-oest','oest','nord-oest'];
+const delDia=()=>ORDRE[((dia-INICI)%N+N)%N];
+const TABS=['Cim','Metres','Massís','Resultat'];
+const ordre=CIMS.map((c,i)=>i).sort((a,b)=>CIMS[a][0].localeCompare(CIMS[b][0],'ca'));
+const ico={no:'<svg viewBox="0 0 22 22" role="img" aria-label="Incorrecte"><path d="M4 4l14 14M18 4L4 18" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>',ok:'<svg viewBox="0 0 22 22" role="img" aria-label="Correcte"><path d="M3 12l5 6L19 4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+const fletxa=g=>`<svg viewBox="0 0 20 20" style="rotate:${g}deg" aria-hidden="true"><path d="M10 18V3M4 9l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const nova=t=>({t,v:0,q:[0,1,2].map(()=>({log:[],h:0,pts:null}))});
+let H=load('t3000-historial',{}),dia=avui(),daily=true,st,pra=null,sel=-1,msg='',toc=null;
+
+const cim=()=>CIMS[st.t];
+const amb=n=>/^La /.test(n)?'la '+n.slice(3):n==='Espadas'?'el pic Espadas':/^(Pica|Maladeta|Punta|Torre|Gran Facha|Frondella|Robiñera|Bardamina|Dent|Tuca|Tusse|Tuqueta|Forca|Forqueta|Petita|Pale|Fita)/.test(n)?'la '+n:/^[AEIOU]/.test(n)?'l’'+n:'el '+n;
+// quan el nom del cim ja diu el massís, seria regalar la resposta: s'ha d'encertar tocant el mapa
+const nomesMapa=()=>MASSISSOS[cim()[2]].split(/[^\p{L}]+/u).some(w=>w.length>4&&norm(cim()[0]).includes(norm(w).replace(/s$/,'')));
+const total=()=>st.q.reduce((a,q)=>a+(q.pts||0),0);
+const fet=()=>st.q.every(q=>q.pts!==null);
+const obert=i=>i===0||(i<3?st.q[i-1].pts!==null:fet());
+const val=q=>Math.max(0,50-10*q.log.length-10*q.h);
+// pista del massís: el bo i tres més
+const candidats=()=>{const z=cim()[2],s=new Set([z]);for(let k=1;s.size<4;k++)s.add((z+st.t*3+k*4)%11);return s};
+function opcions(){
+  if(st.v===0)return ordre.map(i=>({n:CIMS[i][0],a:CIMS[i][5],i}));
+  const c=st.q[2].h?candidats():null;
+  return MASSISSOS.map((n,i)=>({n,a:[],i})).filter(o=>!c||c.has(o.i));
+}
+// un altre nom val si només el té un cim; si no, s'ha de triar de la llista
+const troba=s=>{const v=norm(s),l=v?opcions():[],n=l.find(o=>norm(o.n)===v),a=l.filter(o=>o.a.some(x=>norm(x)===v));return n||(a.length===1?a[0]:undefined)};
+function desa(){
+  if(!daily)return;
+  save('t3000-'+dia,st);
+  if(fet()&&!H[dia]){H[dia]={s:total(),p:st.q.map(q=>q.pts),t:st.t};save('t3000-historial',H)}
+}
+
+function draw(){
+  const c=cim(),v=st.v,q=st.q[v];
+  $('m-dia').setAttribute('aria-pressed',daily);$('m-pra').setAttribute('aria-pressed',!daily);
+  $('tabs').innerHTML=TABS.map((n,i)=>{const p=i<3?st.q[i].pts:fet()?total():null;return `<button role="tab" id="tab-${i}" data-i="${i}" aria-selected="${i===v}" ${obert(i)?'':'disabled'}>${n}<small>${p===null?(i<3?'50 punts':'150 punts'):p+(p===1?' punt':' punts')}</small></button>`}).join('');
+  const src=`img/${String(st.t).padStart(2,'0')}.webp`;if($('img').getAttribute('src')!==src)$('img').src=src;
+  const sap=st.q[0].pts!==null;
+  $('img').alt=sap?'Dibuix de '+c[0]:'Dibuix del cim que has d’endevinar';
+  $('mark').style.top=c[6]*100+'%';
+  const cara='Cara '+CARES[Math.round(c[9]/45)%8];$('cara').textContent=cara;$('img').alt+=', '+cara.toLowerCase();
+  $('cap').hidden=!sap;$('cap').textContent=c[0]+(st.q[1].pts!==null?`, ${mil(c[1])} m`:'');
+  $('pic').hidden=v===2;$('play').hidden=v===3;$('res').hidden=v!==3;$('map').toggleAttribute('hidden',v!==2);
+  if(v===3)return resultat();
+  const done=q.pts!==null;
+  $('qt').textContent=['Quin cim és?',`Quants metres fa ${amb(c[0])}?`,nomesMapa()?`On és ${amb(c[0])}?`:`A quin massís és ${amb(c[0])}?`][v];
+  $('pips').innerHTML=[0,1,2,3,4].map(i=>`<i class="${q.log[i]?(q.log[i][1]?'v':'x'):''}"></i>`).join('')+`<span>${done?'':`Ara val ${val(q)} punts`}</span>`;
+  $('msg').textContent=msg||(!done&&v===2?(nomesMapa()?'Toca el seu massís al mapa i prem Prova.':'Escriu-lo o toca’l al mapa.'):done?(q.log.at(-1)[1]?`Encertat! +${q.pts} punts`:`La resposta era ${[amb(c[0]),mil(c[1])+' m',MASSISSOS[c[2]]][v]}.`):'');
+  $('msg').style.color=done&&!msg?(q.log.at(-1)[1]?'var(--ok)':'var(--no)'):'';
+  $('form').hidden=done;$('form').firstElementChild.hidden=v===2&&nomesMapa();$('tog').hidden=v===1;
+  $('in').placeholder=['Escriu el nom del cim','Per exemple, 3120','Escriu el massís'][v];
+  $('in').inputMode=v===1?'numeric':'text';$('in').setAttribute('aria-label',$('qt').textContent);
+  $('cont').hidden=!done;$('cont').textContent=['Següent: els metres','Següent: el massís','Veure el resultat'][v];
+  $('log').innerHTML=q.log.map(([x,ok])=>{
+    let n,e='';
+    if(v===0){n=CIMS[x][0];if(!ok){const [km,g]=lluny(CIMS[x],c);e=`el bo és a ${km} ${fletxa(g)}`}}
+    else if(v===1){n=mil(x)+' m';if(ok)e=x===c[1]?'exacte!':`fa ${mil(c[1])} m`;else e=c[1]>x?'més amunt '+fletxa(0):'més avall '+fletxa(180)}
+    else n=MASSISSOS[x];
+    return `<li class="${ok?'ok':'no'}"><span>${ok?ico.ok:ico.no}${n}</span><em>${e}</em></li>`}).reverse().join('');
+  $('hint').hidden=done||!!q.h;
+  $('htext').hidden=!q.h||done;
+  if(q.h&&!done)$('htext').textContent=v===0?'Pista: '+c[0].replace(/\p{L}+/gu,w=>w.length<3?w:w[0]+' _'.repeat(w.length-1)).replace(/ (?=\p{L})/gu,'   '):v===1?`Pista: fa entre ${mil(Math.floor(c[1]/100)*100)} i ${mil(Math.floor(c[1]/100)*100+99)} metres.`:'Pista: és un dels quatre massissos que queden clars al mapa.';
+  if(v===2)mapa();
+}
+function lluny(a,b){
+  const k=Math.cos(42.7*Math.PI/180),x=(b[3]-a[3])*k*111.2,y=(b[4]-a[4])*111.2,d=Math.hypot(x,y);
+  return [d<1?Math.max(10,Math.round(d*100)*10)+' m':(d<10?d.toFixed(1).replace('.',','):Math.round(d))+' km',Math.round(Math.atan2(x,y)*180/Math.PI)];
+}
+function mapa(){
+  const c=cim(),q=st.q[2],done=q.pts!==null,mal=q.log.filter(l=>!l[1]).map(l=>l[0]),can=q.h&&!done?candidats():null,t=toc!==null?{i:toc}:troba($('in').value),cec=nomesMapa()&&!done;
+  let h=`<image href="img/mapa.webp" width="1400" height="609"/><path class="f" d="${FRONTERA}"/>`;
+  h+=REGIONS.map((r,i)=>{const k=done&&i===c[2]?'ro':mal.includes(i)?'rn':can&&!can.has(i)?'off':!done&&t&&t.i===i?'sel':'';return `<path class="r ${k}" data-i="${i}" d="${r[0]}">${cec?'':`<title>${MASSISSOS[i]}</title>`}</path>`}).join('');
+  h+=POBLES.map(p=>`<g class="m${p[3]}"><circle cx="${p[1]}" cy="${p[2]}" r="6" fill="#12303f"/><text x="${p[1]}" y="${p[2]+36}" text-anchor="middle">${p[0]}</text></g>`).join('');
+  h+='<text x="700" y="48" text-anchor="middle">França</text><text x="250" y="560" text-anchor="middle">Aragó</text><text x="1010" y="560" text-anchor="middle">Catalunya</text>';
+  if(done){const x=c[7],y=c[8],a=x<250?'start':x>1150?'end':'middle';h+=`<circle cx="${x}" cy="${y}" r="16" fill="#ffc23d" stroke="#12303f" stroke-width="6"/><text class="big" x="${x}" y="${y-34}" text-anchor="${a}">${c[0]}</text>`}
+  $('map').setAttribute('viewBox','0 0 1400 609');$('map').innerHTML=h;
+}
+const FRASES=[[150,'Perfecte. Has fet el cim, i sense ni una relliscada!'],[120,'Quin nivell! Tu has trepitjat uns quants 3000.'],[90,'Molt bona ascensió. Ja veus el cim de prop.'],[60,'Vas per bon camí. Una mica més de cames i hi ets.'],[20,'Avui t’has quedat al refugi, però demà hi tornes.'],[0,'Avui hi havia boira. Demà es veurà més clar!']];
+function resultat(){
+  const c=cim(),all=Object.values(H),s=total();
+  let r=0,d=H[dia]?dia:dia-1;while(H[d]){r++;d--}
+  const mitjana=all.length?Math.round(all.reduce((a,x)=>a+x.s,0)/all.length):0;
+  let h=`<div class="total"><strong>${s}</strong><p><b>de 150 punts</b><br>${FRASES.find(f=>s>=f[0])[1]}</p></div><div class="bars">`+st.q.map((q,i)=>`<div><span>${TABS[i]}</span><u><i style="width:${q.pts*2}%"></i></u><b>${q.pts} / 50</b></div>`).join('')+`</div><p><b>${c[0]}</b>, ${mil(c[1])} m, massís ${MASSISSOS[c[2]]}.</p>`;
+  h+=`<div class="act">${daily?'<button class="go" id="share">Copia el resultat</button><button id="more">Practica amb un altre cim</button>':'<button class="go" id="more">Un altre cim</button>'}</div>`;
+  if(all.length)h+=`<h3>Totes les teves partides</h3><div class="st">${[[mil(all.reduce((a,x)=>a+x.s,0)),'punts acumulats'],[all.length,all.length===1?'dia jugat':'dies jugats'],[r,r===1?'dia seguit':'dies seguits'],[mitjana,'punts de mitjana'],[Math.max(...all.map(x=>x.s)),'millor resultat'],[all.filter(x=>x.p[0]>0).length+' / '+all.length,'cims encertats']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
+  const u=Object.entries(H).filter(([k])=>k!=dia).sort((a,b)=>b[0]-a[0]).slice(0,7);
+  if(u.length)h+='<h3>Últims cims</h3><ul class="his">'+u.map(([k,x])=>`<li><span>${CIMS[x.t][0]}</span><b>${x.s} punts</b></li>`).join('')+'</ul>';
+  h+=daily?'<div class="next"><p>Torna demà per un altre 3000. Falten:</p><b id="cd"></b></div>':'<p>Les partides de pràctica no sumen als punts acumulats.</p>';
+  $('res').innerHTML=h;rellotge();
+}
+function rellotge(){
+  if(avui()!==dia){dia=avui();if(daily){msg='';jugaDia();return}}
+  const e=$('cd');if(!e)return;
+  const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.max(0,Math.floor((m-n)/1000));
+  e.textContent=[s/3600,s/60%60,s%60].map(x=>String(Math.floor(x)).padStart(2,'0')).join(':');
+}
+function confeti(){
+  const f=document.createDocumentFragment();
+  for(let i=0;i<110;i++){const e=document.createElement('i');e.className='c';e.style.cssText=`left:${Math.random()*100}%;background:${['#ff8a5c','#ffc23d','#2f8a63','#3f9ccc','#e0457b'][i%5]};animation-delay:${Math.random()*.5}s;--x:${Math.random()*200-100}px;--r:${Math.random()*1400-700}deg`;f.append(e);setTimeout(()=>e.remove(),3200)}
+  document.body.append(f);
+}
+function tanca(){$('list').hidden=true;$('in').setAttribute('aria-expanded',false);$('in').removeAttribute('aria-activedescendant');sel=-1}
+function llista(tot){
+  if(st.v===1)return tanca();
+  const v=tot?'':norm($('in').value),usats=st.q[st.v].log.map(l=>l[0]);
+  const o=opcions().filter(o=>!usats.includes(o.i)&&(!v||norm(o.n).includes(v)||o.a.some(a=>norm(a).includes(v)))).sort((a,b)=>v?norm(b.n).includes(v)-norm(a.n).includes(v):0);
+  if(!o.length||(!tot&&!v))return tanca();
+  sel=-1;$('list').innerHTML=o.map((x,i)=>{const a=v&&!norm(x.n).includes(v)&&x.a.find(a=>norm(a).includes(v));return `<li role="option" id="o${i}" data-n="${x.n}">${x.n}${a?` <small>(${a})</small>`:''}</li>`}).join('');
+  $('list').hidden=false;$('list').scrollTop=0;$('in').setAttribute('aria-expanded',true);
+}
+function tria(n){toc=null;$('in').value=n;tanca();msg='';$('msg').textContent='';if(st.v===2)mapa()}
+function prova(){
+  const v=st.v,q=st.q[v],c=cim();if(v>2||q.pts!==null)return;
+  let x,avis='';
+  if(v===1){
+    x=parseInt($('in').value.replace(/[^\d]/g,''),10);
+    if(!x)avis='Escriu un número de metres.';else if(x<3000||x>3500)avis='Tots els 3000 del Pirineu fan entre 3.000 i 3.404 m.';
+  }else{const cec=v===2&&nomesMapa(),o=cec?toc!==null&&{i:toc}:troba($('in').value);if(!o)avis=cec?'Toca un massís al mapa.':'Tria un nom de la llista.';else x=o.i}
+  if(!avis&&q.log.some(l=>l[0]===x))avis='Aquest ja l’has provat.';
+  if(avis){$('msg').style.color='';$('msg').textContent=avis;return}
+  const ok=v===0?x===st.t:v===1?Math.abs(x-c[1])<=20:x===c[2],p=val(q);
+  q.log.push([x,ok]);if(ok)q.pts=p;else if(q.log.length===5)q.pts=0;
+  msg='';toc=null;$('in').value='';tanca();desa();draw();if(ok)confeti();
+  if(q.pts!==null)$('cont').focus({preventScroll:true});
+}
+function ves(i){if(!obert(i))return;st.v=i;msg='';toc=null;$('in').value='';tanca();desa();draw();if(i===3)scrollTo({top:0})}
+function jugaDia(){toc=null;daily=true;dia=avui();st=load('t3000-'+dia,null)||nova(delDia());$('in').value='';tanca();draw()}
+function practica(nou){
+  toc=null;
+  daily=false;const d=delDia();
+  if(nou||!pra){let t;do t=Math.floor(Math.random()*N);while(t===d||(pra&&t===pra.t));pra=nova(t)}
+  st=pra;msg='';$('in').value='';tanca();draw();
+}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)ves(+b.dataset.i)};
+$('cont').onclick=()=>ves(st.v+1);
+$('m-dia').onclick=()=>{msg='';jugaDia()};$('m-pra').onclick=()=>practica(false);
+$('hint').onclick=()=>{st.q[st.v].h=1;desa();draw()};
+$('form').onsubmit=e=>{e.preventDefault();prova()};
+$('in').oninput=()=>{toc=null;$('msg').textContent='';llista();if(st.v===2)mapa()};
+$('in').onkeydown=e=>{
+  const l=[...$('list').children],ob=!$('list').hidden;
+  if(e.key==='Escape')tanca();
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    if(st.v===1)return;e.preventDefault();if(!ob)return llista(!$('in').value);
+    sel=(sel+(e.key==='ArrowDown'?1:sel<0?0:-1)+l.length)%l.length;l.forEach((x,i)=>x.setAttribute('aria-selected',i===sel));l[sel].scrollIntoView({block:'nearest'});$('in').setAttribute('aria-activedescendant','o'+sel);
+  }else if(e.key==='Enter'&&ob&&!troba($('in').value)&&(sel>=0||l.length===1)){e.preventDefault();tria(l[Math.max(sel,0)].dataset.n)}
+  else if(e.key==='Enter'&&ob&&sel>=0){e.preventDefault();tria(l[sel].dataset.n)}
+};
+$('tog').onclick=()=>{$('list').hidden?llista(true):tanca()};
+$('list').onclick=e=>{const l=e.target.closest('li');if(l)tria(l.dataset.n)};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.cb'))tanca()});
+$('map').onclick=e=>{
+  const q=st.q[2];if(q.pts!==null)return;
+  // al mòbil els massissos són petits: agafa el més proper al dit
+  const m=$('map').getBoundingClientRect(),x=(e.clientX-m.left)*1400/m.width,y=(e.clientY-m.top)*1400/m.width,p=e.target.closest('.r');
+  const i=p?+p.dataset.i:REGIONS.map((r,i)=>[Math.hypot(r[1]-x,r[2]-y),i]).sort((a,b)=>a[0]-b[0]).filter(r=>r[0]<110).map(r=>r[1])[0];
+  if(i===undefined||q.log.some(l=>l[0]===i)||(q.h&&!candidats().has(i)))return;
+  if(nomesMapa()){toc=i;$('msg').textContent='Prem Prova per confirmar.';mapa()}else tria(MASSISSOS[i]);
+};
+$('res').onclick=e=>{
+  if(e.target.id==='more')practica(true),scrollTo({top:0});
+  if(e.target.id==='share'){
+    const b=e.target,t=`3000 del dia #${dia-INICI+1}: ${total()}/150\n`+st.q.map((q,i)=>['⛰️','📏','🗺️'][i]+' '+q.log.map(l=>l[1]?'🟩':'🟥').join('')+(q.h?' (pista)':'')).join('\n');
+    navigator.clipboard.writeText(t).then(()=>b.textContent='Copiat!',()=>b.textContent='No s’ha pogut copiar');
+  }
+};
+setInterval(rellotge,1000);
+jugaDia();
+}
+</script>
+</body>
+</html>
